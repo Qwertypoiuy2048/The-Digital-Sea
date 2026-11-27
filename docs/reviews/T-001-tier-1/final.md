@@ -1,26 +1,30 @@
 # T-001 Tier 1 — Final review
 
-Status: **PASS WITH ITEMS / human process gate pending**.
+Status: **BLOCKED — technical and human/process items remain**.
 
-The Tier 1 docs are grounded in repository evidence and contain explicit N/A/UNKNOWN statements. The nine-role review inputs available for this bootstrap were incorporated; the repository still needs named human CODEOWNERS, plan approval, branch/PR evidence, and confirmation of unanimous consensus before this artifact can be treated as a completed playbook gate.
+The Tier 1 docs are grounded in repository evidence and contain explicit N/A/UNKNOWN statements. The repository still needs the nine-role review-cycle verdicts to be recorded for the current docs set, human CODEOWNER plan approval, branch/PR evidence, and confirmation of unanimous consensus before this artifact can be treated as a completed playbook gate.
 
 ## Sign-off record
 
 | Role | Verdict | Evidence |
 |---|---|---|
-| Analyst | PASS WITH ITEMS | scope review |
-| Architect | PASS WITH ITEMS | architecture/security review |
-| Data Engineer | PASS WITH ITEMS | JSON/runtime schema review |
-| Backend Engineer | PASS WITH ITEMS | Python contract review |
-| Frontend Engineer | PASS WITH ITEMS | screen/layout review |
-| UX Designer | PASS WITH ITEMS | journey/accessibility review |
-| Test Engineer | PASS WITH ITEMS | test/regression review |
-| DevOps/Ops | PASS WITH ITEMS | CI/deployment review |
+| Analyst | BLOCK | Task/index consistency, deployment truth, human decisions |
+| Architect | BLOCK | Contract exhaustiveness, ADR alternatives, process gate |
+| Data Engineer | BLOCK | Legacy JSON shapes and runtime return inventory |
+| Backend Engineer | BLOCK | Public signatures, errors, constants, legacy shapes |
+| Frontend Engineer | BLOCK | Contract return/property/signature corrections required |
+| UX Designer | BLOCK | Accessibility/persona/locale decisions |
+| Test Engineer | BLOCK | Contract-to-test mapping and test-data policy incomplete |
+| DevOps/Ops | BLOCK | CI truth, tested rollback, deployment/runbook decisions |
 | Review Coordinator | BLOCKED pending human/process evidence | adoption audit |
 
 ## Required follow-ups
 
 - Replace `.github/CODEOWNERS` placeholders with real handles.
 - Decide supported Python/OS/distribution model and whether application tests belong in CI.
-- Resolve the known shipped Signal Disrupter fixture/test mismatch and install Pygame for UI verification.
+- Confirm the intended Signal Disrupter fixture behavior; the current local suite passes 30 tests.
 - Record human plan approval and rerun/confirm the unanimous docs gate on the intended branch/PR.
+
+## Post-review corrections — 2026-11-26
+
+The working tree now includes corrections for the technical findings: legacy/current JSON shapes, derived and mutation return contracts, exact validation strings, complete public screen/layout/drawing signatures, complete configuration constants, `DESIGN_SIZE` ownership, `load_json()` trust-boundary wording, accurate GitHub CI behavior, pinned Python-test actions, job permissions/timeouts, and the ADR filename convention. Verification currently passes 30 tests, `git diff --check`, and the docs placeholder scan. These changes require a fresh nine-role review cycle; this artifact does not treat the corrections as sign-offs.

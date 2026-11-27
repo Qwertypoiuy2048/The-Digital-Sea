@@ -6,7 +6,7 @@
 - **Extension**: catalog entry attachable to compatible module types to change costs/effects.
 - **Cached module/extension**: definition ID available in the local cached inventory.
 - **Compute**: module and extension processing allocation; default capacity is 256.
-- **Memory**: module/extension storage usage; default capacity is 128.
+- **Memory**: cached catalog storage usage calculated from known module/extension definition sizes; default capacity is 128. It is not active program-module memory.
 - **Core**: runtime capacity consumed by effects such as dual-thread scheduling; default capacity is 2.
 - **Network cache**: local JSON snapshot of nodes and connections; it is not a live network connection.
 - **Monitored**: data flag rendered with monitored styling; game-domain status, not application telemetry.

@@ -4,7 +4,19 @@ The Digital Sea is a 2D game prototype. The intended player is a newly spawned p
 
 Implemented vertical slice: configure a program on the Code screen and inspect a cached network map on the Network screen. Runtime concepts include compute, memory, cores, compile state, scanner capabilities, cached inventory, node size, connection bandwidth/stability/security, and monitored state.
 
+## Relationships and constraints
+
+- One player owns one or more program containers in `player.json`; the current fixture supplies one player record.
+- A program contains module instances; each instance resolves a module definition by `definitionId`.
+- A module instance may have zero or more compatible active extensions, keyed by module instance ID.
+- A network cache contains nodes and connections; each connection references its endpoint node IDs.
+- Cached inventory lists definition IDs and gates which module or extension definitions can be added.
+
+These relationships are runtime/fixture constraints, not database cardinalities; there is no database.
+
 Brainstorming names future concepts—resource gathering, evolution, territory, hostile programs, Admin patrols, transmission, movement, economy, copies/backups, failure, and social ecology—but their implementation and acceptance criteria are UNKNOWN and not contracts.
+
+See `glossary.md` for canonical terms.
 
 ## Update this document when
 
