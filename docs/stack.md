@@ -10,9 +10,11 @@
 | Packaging | pip + `requirements.txt` | Only dependency declaration present; no lockfile/package metadata. |
 | Hosting/auth/database/queue/cache/monitoring/secrets | N/A | No implementation or dependency found. |
 
-Package installation is through `pip` using `requirements.txt`; no alternative package manager is configured. `pygame` is load-bearing because the screens, event loop, and drawing modules import it directly (`main.py`, `code_screen.py`, `network_screen.py`, `drawing.py`). License compatibility for third-party packages and the supported distribution target are UNKNOWN — needs human confirmation; the repository's own license is recorded in `LICENSE`.
+Package installation is through `pip` using `requirements.txt`; no alternative package manager is configured. `pygame` is load-bearing because the screens, event loop, and drawing modules import it directly (`main.py`, `code_screen.py`, `network_screen.py`, `drawing.py`). The human DRI confirmed that the repository's third-party license posture is acceptable; exact package SPDX details are not inventoried here. The repository's own license is recorded in `LICENSE`.
 
-Pygame is load-bearing. Python 3.13 is verified locally; other supported versions, operating systems, exact license posture, and distribution method are UNKNOWN — needs human confirmation. Alternatives considered are not recorded and must not be invented.
+Alternatives considered: no backend, database, queue, cache, authentication, hosting, monitoring, secret-management, or packaging alternatives apply because those services are not implemented in this local-only prototype. Python/Pygame/JSON/unittest are retained because they are the existing grounded implementation; no historical alternative evaluation is recorded.
+
+Pygame is load-bearing. Python 3.13 is the documented verification target; other supported versions and operating systems remain UNKNOWN — needs human confirmation. Distribution method is N/A for the approved local-only scope. The human DRI confirmed that the repository's third-party license posture is acceptable; exact package SPDX details are not inventoried here.
 
 ## Update this document when
 

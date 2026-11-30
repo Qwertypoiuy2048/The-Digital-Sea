@@ -20,4 +20,4 @@ The Tier 2 documents are present and source-grounded, but this task cannot be ma
 
 ## Human action required
 
-The human DRI/CODEOWNER must review the Tier 2 docs and explicitly approve or request changes in the session. The production/on-call details in `runbooks/incident-severity.md` and `runbooks/on-call.md` remain intentionally unknown because no deployment exists.
+Human update on 2026-11-27: incident severity is approved as N/A for the local-only scope; `runbooks/on-call.md` now defines ChatGPT desktop communication, GitHub fallback to `@Qwertypoiuy2048`, and the agent-to-human escalation tree. Fresh nine-role consensus remains required before completion.

@@ -22,8 +22,12 @@ The Tier 1 docs are grounded in repository evidence and contain explicit N/A/UNK
 
 - Replace `.github/CODEOWNERS` placeholders with real handles.
 - Decide supported Python/OS/distribution model and whether application tests belong in CI.
-- Confirm the intended Signal Disrupter fixture behavior; the current local suite passes 30 tests.
+- Human confirmed the Signal Disrupter behavior: the runtime/test passes while the Code screen displays a blocked required-extension error state.
 - Record human plan approval and rerun/confirm the unanimous docs gate on the intended branch/PR.
+
+## Human approval — 2026-11-27
+
+The CODEOWNER approved the current changes in-session: “This is your human approval for the current changes, but we still need unanimous consensus from agents, then I will review again.” The approved scope is local-only. Fresh specialist consensus remains the next gate; this approval does not substitute for agent sign-offs.
 
 ## Post-review corrections — 2026-11-26
 

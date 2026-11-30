@@ -1,6 +1,6 @@
 # Contracts inventory
 
-Exhaustive current inventory as of 2026-11-26. HTTP/GraphQL/gRPC routes, webhooks, published events, queues, cron jobs, feature flags, and remote integrations are **N/A — none exist in the application**.
+Exhaustive current inventory as of 2026-11-27. HTTP/GraphQL/gRPC routes, webhooks, published events, queues, cron jobs, feature flags, and remote integrations are **N/A — none exist in the application**.
 
 ## Application and screen contracts
 
@@ -22,13 +22,13 @@ Exhaustive current inventory as of 2026-11-26. HTTP/GraphQL/gRPC routes, webhook
 
 `network_layout.compute_node_positions(nodes, connections, primary_id)` returns deterministic positions for every node, including disconnected nodes.
 
-`network_screen`: `distance_to_segment(point, start, end)` and `NetworkScreen` methods in `network_screen.py` are consumed by `ScreenManager` and tests; coordinate transforms round-trip and zoom remains between `MIN_ZOOM` and `MAX_ZOOM`.
+`network_screen`: `distance_to_segment(point, start, end) -> float` and `NetworkScreen` methods in `network_screen.py` are consumed by `ScreenManager` and tests; coordinate transforms round-trip and zoom remains between `MIN_ZOOM` and `MAX_ZOOM`.
 
 `code_screen`: `CodeScreen` methods in `code_screen.py` are consumed by `ScreenManager`, Pygame events, and UI tests. Module/extension operations preserve runtime validation and call the current no-op persistence hook.
 
 The complete `CodeScreen` method surface is: `__init__(state: dict)`, `close_menus()`, `is_hovered(rect)`, `handle_event(event)`, `draw(surface)`, `navigation_rect`, `draw_navigation(surface)`, `clamp_scroll(region, viewport)`, `begin_panel_content(surface, viewport, top_padding=0, bottom_padding=0)`, `end_panel_content(surface, viewport, old_clip)`, `render(text, font, color=constants.TEXT_COLOR)`, `wrapped_lines(text, font, max_width, max_lines=None)`, `draw_wrapped(surface, text, font, color, rect, max_lines=None)`, `panel(surface, rect, border=constants.CODE_PANEL_BORDER)`, `draw_telemetry(surface)`, `draw_library(surface, rect, scroll=0)`, `draw_library_items(surface, panel_rect, offset, entries)`, `library_entries()`, `library_section(surface, x, y, title, color)`, `library_item(surface, rect, offset, label, cost, color)`, `draw_library_status_bubble(surface)`, `draw_add_module_menu(surface, library_rect)`, `compatible_extension_ids(module)`, `draw_sidebar_extension_menu(surface, library_rect)`, `add_selected_extension(extension_id)`, `add_sidebar_extension_to_module(instance_id)`, `add_selected_library_module()`, `draw_workspace(surface, workspace, scroll=0)`, `draw_module_menu(surface, workspace)`, `remove_selected_module()`, `remove_selected_extension(extension_id)`, `adjust_selected_compute(direction)`, `module_card(surface, rect, module)`, `extension_box(surface, rect, extension_lines)`, `required_extension_box(surface, rect, missing_types)`, `draw_state(surface, rect, scroll=0)`, `draw_resource_bar(surface, rect, label, used, capacity, color, unit)`, `extension_state_row(surface, x, y, label, value, right=None)`, and `state_row(surface, x, y, label, value, color, right=None)`. Rendering helpers return `None` and draw on the supplied surface; event/mutation helpers update screen/player state and return `None` unless the screen route handler returns a screen name.
 
-The complete `NetworkScreen` method surface is: `__init__(state: dict)`, `_load_network_data()`, `refresh()`, `world_to_screen(position)`, `screen_to_world(position)`, `handle_event(event)`, `select_at(position)`, `draw(surface)`, `navigation_rect`, `draw_navigation(surface)`, `draw_background(surface)`, `draw_connection(surface, connection, index)`, `draw_node(surface, node)`, `draw_help(surface)`, and `draw_readout(surface)`. Camera conversion returns `pygame.Vector2`; drawing and refresh helpers return `None`; event routing may return `"code"`.
+The complete `NetworkScreen` method surface is: `__init__(state: dict) -> None`, `_load_network_data() -> None`, `refresh() -> None`, `world_to_screen(position) -> pygame.Vector2`, `screen_to_world(position) -> pygame.Vector2`, `handle_event(event) -> None | str`, `select_at(position) -> None`, `draw(surface) -> None`, `navigation_rect -> pygame.Rect`, `draw_navigation(surface) -> None`, `draw_background(surface) -> None`, `draw_connection(surface, connection: dict, index: int) -> None`, `draw_node(surface, node: dict) -> None`, `draw_help(surface) -> None`, and `draw_readout(surface) -> None`. Camera conversion returns `pygame.Vector2`; drawing, selection, refresh, and loading helpers return `None`; event routing returns `"code"` only when the navigation control is activated, otherwise `None`.
 
 `ScreenManager` has `__init__(screens: dict, starting_screen: str)`, read-only property `active_screen`, `set_screen(screen_name: str)`, `handle_event(event)`, and `draw(surface)`. Missing screen names raise `KeyError`; activation calls an optional `refresh()`; event routing returns `None` after applying a requested screen change. `screen.Screen` defines `handle_event(event)` and `draw(surface)` abstract stubs that raise `NotImplementedError`.
 
@@ -59,6 +59,35 @@ Runtime mutation return contracts are: `remove_module_instance(player, instance_
 The canonical validation/error strings returned by `module_compute_error`, `module_add_error`, and `extension_add_error` are: `No editable module is available.`, `No editable program instance is available.`, `Module instance was not found.`, `Already at the highest compute tier.`, `Already at the lowest compute tier.`, `Module is not available in the code cache.`, `Module definition is missing.`, `Program module data is invalid.`, `This module cannot be duplicated.`, `Maximum module instances reached.`, `Extension is not available in the code cache.`, `Extension definition is missing.`, `This extension is incompatible with the selected module.`, and `This extension is already attached.`. `module_compute_error` formats capacity failures as `Needs <n> additional CU, but only <n> CU is available.`; module/extension add validation formats them as `Needs <n> CU, but only <n> CU is available.`. Warning strings are formatted as `<module_id> missing: <types>` and `unattached extensions: <ids>`. These strings are user-visible through `CodeScreen` and tests and must be updated here with any intentional change.
 
 ## Configuration, integrations, and invariants
+
+## Invariant and blast-radius mapping
+
+The following matrix makes the invariant and dependent consumers explicit for each contract family enumerated above.
+
+| Contract entry | Invariant that must remain true | Blast radius |
+|---|---|---|
+| `main.main()` | Loads the four named fixtures, starts the `code` screen, runs the Pygame loop, and quits cleanly. | Whole application launch and both screens. |
+| `Screen.handle_event` / `Screen.draw` | Concrete screens implement the two methods; the abstract base raises `NotImplementedError`. | `ScreenManager`, UI tests, every screen. |
+| `ScreenManager` constructor/property/methods | Active screen names resolve; unknown names raise `KeyError`; activation may call `refresh`; routing applies returned screen names. | `main.py`, Code/Network navigation, UI tests. |
+| `data_loader.load_json` | Reads UTF-8 JSON from the repository data directory using the caller-provided filename. | Startup and every fixture consumer; unsafe filenames must not cross a trust boundary. |
+| `update_player_data` / `update_network_cach` | Preserve the compatibility-sensitive no-op behavior until persistence is designed. | Code/Network mutation call sites and tests. |
+| `_as_number` / `_frequency` / `_scaled_extension_cost` | Numeric fallback, threshold classification, and tier cost scaling remain deterministic. | Runtime calculations and unit tests. |
+| `build_program_runtime` | Does not mutate input; returns the documented derived schema and warnings for missing/unattached extensions. | Code screen, resource bars, state rows, runtime tests. |
+| `remove_module_instance` / `remove_extension_from_instance` | Return `bool` and mutate only the supplied in-memory current-shape program. | Code screen removal actions and mutation tests. |
+| `adjust_module_compute` / `module_compute_error` | Compute changes stay within configured tiers and error strings explain limits/capacity. | Code screen controls and runtime tests. |
+| `module_add_error` / `add_module_instance` | Cache, replicability, instance-count, definition, and capacity rules remain enforced; success returns a new instance ID. | Library UI, player program state, runtime tests. |
+| `extension_add_error` / `add_extension_to_instance` | Cache, compatibility, duplicate, definition, and capacity rules remain enforced; attachment returns `bool`. | Extension UI, active-extension mapping, runtime tests. |
+| `code_layout` exports and `DESIGN_SIZE` | Rectangles scale from the design size and stay inside tested surfaces. | Code screen layout and UI/layout tests. |
+| `network_layout.compute_node_positions` | Every node receives a deterministic position, including disconnected nodes. | Network screen rendering and layout tests. |
+| `distance_to_segment` / `NetworkScreen` | Coordinate transforms round-trip and zoom stays within configured bounds; selection uses current node/connection data. | Network interaction, rendering, and UI tests. |
+| `CodeScreen` methods/properties | Rendering uses current runtime data; user actions preserve runtime validation; blocked modules expose required-extension/error state. | Code UI, player in-memory state, Signal Disrupter behavior, UI tests. |
+| `drawing` helpers | Draw only on supplied Pygame surfaces and do not mutate application data. | Both screens and drawing tests. |
+| `constants.node_radius` and configuration constants | Named defaults and fallback radius remain stable unless all dependent layout/drawing tests and docs are updated. | Main loop, both screens, layouts, drawing, tests. |
+| `data/player.json` | IDs, program/module/extension shapes, scanner capabilities, compile state, and active-node references remain compatible with runtime/screens. | Runtime derivation, Code/Network screens, fixtures/tests. |
+| `data/modules.json` | Module and extension IDs/definitions resolve with their documented fields and compatibility types. | Runtime validation, library UI, fixture/tests. |
+| `data/cached_modules.json` | Lists are the availability source for add validation and cached-memory calculation. | Library UI, runtime add/cache rules, tests. |
+| `data/network_cache.json` | Node IDs and connection endpoints remain referentially valid; graph attributes retain documented meanings. | Network layout/rendering/selection and tests. |
+| `build_program_runtime` return schema and validation strings | Return keys, nested fields, warning/error text, and formatting remain compatible with CodeScreen and tests. | All runtime consumers and documented public behavior. |
 
 - Application environment variables, feature flags, persistence, auth, secrets, telemetry, background jobs, and external integrations: N/A. Tests set `SDL_VIDEODRIVER=dummy` for headless Pygame.
 - Runtime derivation must not mutate player input.

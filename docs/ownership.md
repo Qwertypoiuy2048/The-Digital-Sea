@@ -1,6 +1,6 @@
 # Ownership
 
-CODEOWNERS now routes the repository and its major areas to `@Qwertypoiuy2048`. A separate backup, security owner, on-call owner, and communication channel are not configured.
+CODEOWNERS routes the repository and its major areas to `@Qwertypoiuy2048`. The human DRI/CODEOWNER has confirmed that all human escalation goes to `@Qwertypoiuy2048`; the ChatGPT desktop conversation is the primary communication channel and GitHub mention fallback. A backup is not configured.
 
 | Area | DRI | Backup | Source |
 |---|---|---|---|
@@ -12,23 +12,23 @@ CODEOWNERS now routes the repository and its major areas to `@Qwertypoiuy2048`. 
 
 ## Agent-role assignments
 
-The repository identifies one human DRI, `@Qwertypoiuy2048`, in `.github/CODEOWNERS`. Individual specialist assignments, backups, and an on-call owner are not identified in repository evidence and remain UNKNOWN — needs human confirmation.
+The repository identifies one human DRI, `@Qwertypoiuy2048`, in `.github/CODEOWNERS`. The human DRI/approver for every specialist role is `@Qwertypoiuy2048`; the specialist work itself is performed by the corresponding agent role. No backup is configured.
 
 | Agent role | Human assignment |
 |---|---|
-| Analyst | UNKNOWN |
-| Architect | UNKNOWN |
-| Data Engineer | UNKNOWN |
-| Backend Engineer | UNKNOWN |
-| Frontend Engineer | UNKNOWN |
-| UX Designer | UNKNOWN |
-| Test Engineer | UNKNOWN |
-| DevOps / Ops | UNKNOWN |
-| Review Coordinator | UNKNOWN |
+| Analyst | @Qwertypoiuy2048 |
+| Architect | @Qwertypoiuy2048 |
+| Data Engineer | @Qwertypoiuy2048 |
+| Backend Engineer | @Qwertypoiuy2048 |
+| Frontend Engineer | @Qwertypoiuy2048 |
+| UX Designer | @Qwertypoiuy2048 |
+| Test Engineer | @Qwertypoiuy2048 |
+| DevOps / Ops | @Qwertypoiuy2048 |
+| Review Coordinator | @Qwertypoiuy2048 |
 
 ## On-call pointer
 
-The production-incident DRI, backup, rotation, paging tool, escalation tree, and communication channel are UNKNOWN — needs human confirmation. Until a deployment exists, local failures use `docs/runbooks/local-test-failure.md` and escalate to the CODEOWNER.
+The production-incident DRI is `@Qwertypoiuy2048`. There is no production rotation or paging tool because the approved scope is local-only. The escalation tree and communication channels are defined in `docs/runbooks/on-call.md`; local failures use `docs/runbooks/local-test-failure.md` and escalate to the CODEOWNER.
 
 Agent role sign-off is procedural and does not substitute for human CODEOWNERS approval. When humans disagree, the named DRI should decide and record a meaningful architectural decision.
 

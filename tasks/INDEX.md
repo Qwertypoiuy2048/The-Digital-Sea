@@ -8,40 +8,42 @@
 
 | ID | Title | Owner | Tier | State | Branch | PR |
 |----|-------|-------|------|-------|--------|----|
-| [T-001](./T-001.md) | Bootstrap /docs/ folder for The Digital Sea | review-coordinator | — | in-review | — | — |
-| [T-001.2](./T-001.2.md) | Write architecture.md — system overview, services, trust boundaries | architect | 1 | in-review | — | — |
-| [T-001.3](./T-001.3.md) | Write domain.md — entities, relationships, vocabulary | data-engineer | 2 | in-review | — | — |
-| [T-001.4](./T-001.4.md) | Write data-model.md — schema, indexes, migration approach | data-engineer | 1 | in-review | — | — |
-| [T-001.5](./T-001.5.md) | Write api.md — Application Programming Interface surface, conventions, versioning | backend-engineer | 1 | in-review | — | — |
-| [T-001.6](./T-001.6.md) | Write stack.md — every framework/service in use, with reasons | architect | 1 | in-review | — | — |
-| [T-001.7](./T-001.7.md) | Write ux.md — personas, journeys, accessibility baseline | ux-designer | 2 | in-review | — | — |
-| [T-001.8](./T-001.8.md) | Write testing.md — pyramid, runners, coverage gates | sdet | 1 | in-review | — | — |
-| [T-001.9](./T-001.9.md) | Write deployment.md — environments, Continuous Integration / Continuous Delivery, rollback path | devops | 1 | in-review | — | — |
-| [T-001.10](./T-001.10.md) | Set up runbooks/ skeleton — incident response, on-call | devops | 2 | in-review | — | — |
-| [T-001.11](./T-001.11.md) | Set up decisions/ skeleton + write Architectural Decision Record 0001 | architect | 1 | in-review | — | — |
-| [T-001.12](./T-001.12.md) | Set up reviews/ skeleton for review artifacts | review-coordinator | 1 | in-review | — | — |
-| [T-001.13](./T-001.13.md) | Run 3-round review on Tier 1 docs + collect 9 sign-offs | review-coordinator | 1 | in-review | — | — |
-| [T-001.14](./T-001.14.md) | Write ownership.md — Directly Responsible Individual map for multi-engineer teams | architect | 1 | in-review | — | — |
-| [T-001.15](./T-001.15.md) | Write onboarding.md — first-day path for new engineers | analyst | 1 | in-review | — | — |
+| [T-002](./T-002.md) | Define UX policies and add confirmation for destructive actions | ux-designer | 2 | proposed | — | — |
 
-## Backlog — Tier 1 (blocks feature work)
+## Backlog — Tier 2 (future feature work)
 
 | ID | Title | Owner | State |
 |----|-------|-------|-------|
-| [T-001.1](./T-001.1.md) | Draft docs index — list every file /docs/ should contain | analyst | in-review |
-| [T-001.17](./T-001.17.md) | Write contracts.md — exhaustive code-grounded inventory of everything an autonomous commit could break | backend-engineer | in-review |
+| _none_ | | | |
 
 ## Backlog — Tier 2 (must complete by end of first feature sprint)
 
 | ID | Title | Owner | State |
 |----|-------|-------|-------|
-| [T-001.16](./T-001.16.md) | Run 3-round review on Tier 2 docs + collect 9 sign-offs | review-coordinator | in-review |
+| _none_ | | | |
 
 ## Completed
 
 | ID | Title | Owner | Tier | Branch | PR | Review |
 |----|-------|-------|------|--------|----|--------|
-| _none yet_ | | | | | | |
+| [T-001](./T-001.md) | Bootstrap /docs/ folder for The Digital Sea | review-coordinator | — | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.1](./T-001.1.md) | Draft docs index — list every file /docs/ should contain | analyst | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.2](./T-001.2.md) | Write architecture.md — system overview, services, trust boundaries | architect | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.3](./T-001.3.md) | Write domain.md — entities, relationships, vocabulary | data-engineer | 2 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.4](./T-001.4.md) | Write data-model.md — schema, indexes, migration approach | data-engineer | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.5](./T-001.5.md) | Write api.md — Application Programming Interface surface, conventions, versioning | backend-engineer | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.6](./T-001.6.md) | Write stack.md — every framework/service in use, with reasons | architect | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.7](./T-001.7.md) | Write ux.md — personas, journeys, accessibility baseline | ux-designer | 2 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.8](./T-001.8.md) | Write testing.md — pyramid, runners, coverage gates | sdet | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.9](./T-001.9.md) | Write deployment.md — environments, Continuous Integration / Continuous Delivery, rollback path | devops | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.10](./T-001.10.md) | Set up runbooks/ skeleton — incident response, on-call | devops | 2 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.11](./T-001.11.md) | Set up decisions/ skeleton + write Architectural Decision Record 0001 | architect | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.12](./T-001.12.md) | Set up reviews/ skeleton for review artifacts | review-coordinator | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.13](./T-001.13.md) | Run 3-round review on Tier 1 docs + collect 9 sign-offs | review-coordinator | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.14](./T-001.14.md) | Write ownership.md — Directly Responsible Individual map for multi-engineer teams | architect | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.15](./T-001.15.md) | Write onboarding.md — first-day path for new engineers | analyst | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.16](./T-001.16.md) | Run 3-round review on Tier 2 docs + collect 9 sign-offs | review-coordinator | 2 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
+| [T-001.17](./T-001.17.md) | Write contracts.md — exhaustive code-grounded inventory of everything an autonomous commit could break | backend-engineer | 1 | — | — | docs/reviews/T-001-consensus-2026-11-27/final.md |
 
 ## Cancelled / Superseded
 

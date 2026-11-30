@@ -25,7 +25,7 @@ The Digital Sea is a local Python/Pygame prototype. `main.py` loads JSON fixture
 
 ## Grounding and freshness
 
-Facts were checked against Python source, JSON fixtures, tests, design notes, requirements, CI, hooks, and CODEOWNERS on 2026-11-26. Unknown human-owned values remain `UNKNOWN — needs human confirmation`; they are not guessed.
+Facts were checked against Python source, JSON fixtures, tests, design notes, requirements, CI, hooks, and CODEOWNERS on 2026-11-27. Human decisions recorded on 2026-11-27 include local-only scope, escalation, deferred UX scope, and acceptable license posture. Unknown values remain `UNKNOWN — needs human confirmation`; they are not guessed.
 
 The Agentic playbook requires unanimous nine-role consensus for `/docs/*` changes. The bootstrap review artifact records the current review status and any remaining human/process gates.
 

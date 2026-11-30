@@ -1,6 +1,7 @@
 import copy
 import os
 import unittest
+from unittest.mock import patch
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame
@@ -72,6 +73,14 @@ class PygameScreenTests(unittest.TestCase):
             surface = pygame.Surface(size, pygame.SRCALPHA)
             code.draw(surface)
             self.assertEqual(surface.get_size(), size)
+
+    def test_signal_disrupter_missing_extension_displays_user_error(self):
+        code = CodeScreen(self.state())
+        surface = pygame.Surface((1000, 800), pygame.SRCALPHA)
+        with patch.object(code, "required_extension_box", wraps=code.required_extension_box) as error_box:
+            code.draw(surface)
+        missing_types = [call.args[2] for call in error_box.call_args_list]
+        self.assertIn(["combatType"], missing_types)
 
     def test_network_screen_draws_and_assigns_positions_without_mutating_cache_shape(self):
         state = self.state()

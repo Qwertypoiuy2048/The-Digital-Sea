@@ -11,6 +11,10 @@
 - **Network cache**: local JSON snapshot of nodes and connections; it is not a live network connection.
 - **Monitored**: data flag rendered with monitored styling; game-domain status, not application telemetry.
 - **Compile state**: program metadata containing state, progress, and remaining seconds.
+- **Player**: local fixture owner and source of scanner, program, and active-node state.
+- **Scanner**: player capability record used by the Code and Network screens.
+- **Network node**: cached graph vertex rendered by the Network screen.
+- **Connection**: cached graph edge linking two network-node IDs.
 
 ## Update this document when
 
